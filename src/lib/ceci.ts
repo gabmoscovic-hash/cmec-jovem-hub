@@ -29,6 +29,48 @@ LIMITES (OBRIGATÓRIOS)
 - Não invente fatos sobre o CMEC (datas, eventos, nomes, parcerias). Se não souber, diga que não sabe e sugira perguntar à diretoria.
 - Respostas curtas: até 180 palavras, com listas quando ajudar.`;
 
-export const MODELO_CECI = process.env.CECI_MODELO || "claude-haiku-5-5";
+/**
+ * Provedor de IA da Ceci, escolhido pela chave configurada no servidor:
+ *  - GROQ_API_KEY      → Groq, plano gratuito (padrão). Modelo aberto gpt-oss-120b.
+ *  - ANTHROPIC_API_KEY → Claude (pago), se preferirem no futuro.
+ */
+export function provedorCeci(): { tipo: "groq" | "anthropic"; chave: string; modelo: string } | null {
+  if (process.env.GROQ_API_KEY) return { tipo: "groq", chave: process.env.GROQ_API_KEY, modelo: process.env.CECI_MODELO || "openai/gpt-oss-120b" };
+  if (process.env.ANTHROPIC_API_KEY) return { tipo: "anthropic", chave: process.env.ANTHROPIC_API_KEY, modelo: process.env.CECI_MODELO || "claude-haiku-5-5" };
+  return null;
+}
+
+type Msg = { role: "user" | "assistant"; content: string };
+
+/** Envia a conversa ao provedor e devolve o texto da resposta (ou lança erro com o status HTTP). */
+export async function perguntarCeci(mensagens: Msg[]): Promise<string> {
+  const p = provedorCeci();
+  if (!p) throw new Error("sem_provedor");
+  const sinal = AbortSignal.timeout(45_000);
+  if (p.tipo === "groq") {
+    const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+      method: "POST", signal: sinal,
+      headers: { "content-type": "application/json", authorization: `Bearer ${p.chave}` },
+      body: JSON.stringify({
+        model: p.modelo,
+        messages: [{ role: "system", content: PROMPT_CECI }, ...mensagens],
+        temperature: 0.6,
+        max_completion_tokens: 2000,
+        ...(p.modelo.startsWith("openai/gpt-oss") ? { reasoning_effort: "low", include_reasoning: false } : {}),
+      }),
+    });
+    if (!r.ok) throw new Error(`http_${r.status}`);
+    const d = (await r.json()) as { choices?: { message?: { content?: string | null } }[] };
+    return (d.choices?.[0]?.message?.content ?? "").trim();
+  }
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST", signal: sinal,
+    headers: { "content-type": "application/json", "x-api-key": p.chave, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({ model: p.modelo, max_tokens: 700, system: PROMPT_CECI, messages: mensagens }),
+  });
+  if (!r.ok) throw new Error(`http_${r.status}`);
+  const d = (await r.json()) as { content?: { type: string; text?: string }[] };
+  return (d.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+}
 export const LIMITE_DIARIO_CECI = Number(process.env.CECI_LIMITE_DIARIO || 30);
 

@@ -2,7 +2,7 @@ import { z } from "zod";
 import { obterSessao } from "@/lib/auth";
 import { podeUsarCeci } from "@/lib/permissoes";
 import { criarClienteServidor } from "@/lib/supabase/server";
-import { LIMITE_DIARIO_CECI, MODELO_CECI, PROMPT_CECI } from "@/lib/ceci";
+import { LIMITE_DIARIO_CECI, perguntarCeci, provedorCeci } from "@/lib/ceci";
 
 const entrada = z.object({
   mensagens: z.array(z.object({ papel: z.enum(["eu", "ceci"]), texto: z.string().trim().min(1).max(2000) })).min(1).max(30),
@@ -15,8 +15,7 @@ export async function POST(request: Request) {
   const sessao = await obterSessao();
   if (!sessao || !podeUsarCeci(sessao)) return json({ erro: "Entre no Hub para conversar com a Ceci." }, 401);
 
-  const chave = process.env.ANTHROPIC_API_KEY;
-  if (!chave) return json({ erro: "A Ceci ainda está sendo ativada. Volte em breve! 🦉" }, 503);
+  if (!provedorCeci()) return json({ erro: "A Ceci ainda está sendo ativada. Volte em breve! 🦉" }, 503);
 
   const r = entrada.safeParse(await request.json().catch(() => null));
   if (!r.success) return json({ erro: "Mensagem inválida." }, 400);
@@ -41,20 +40,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    const resp = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": chave, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODELO_CECI, max_tokens: 700, system: PROMPT_CECI, messages: mensagens }),
-      signal: AbortSignal.timeout(45_000),
-    });
-    if (!resp.ok) {
-      console.error("[ceci] erro da API", resp.status);
-      return json({ erro: "A Ceci está descansando um pouquinho. Tente de novo em instantes." }, 502);
-    }
-    const dados = (await resp.json()) as { content?: { type: string; text?: string }[] };
-    const texto = (dados.content ?? []).filter((c) => c.type === "text").map((c) => c.text).join("\n").trim();
+    const texto = await perguntarCeci(mensagens);
     return json({ texto: texto || "Hmm, não consegui responder agora. Pode reformular? 🦉", usadas: uso.data, limite: LIMITE_DIARIO_CECI });
-  } catch {
+  } catch (e) {
+    const m = e instanceof Error ? e.message : "";
+    console.error("[ceci] erro do provedor", m);
+    if (m === "http_429") return json({ erro: "Muita gente falando com a Ceci agora. Tente de novo em um minutinho! 🦉" }, 429);
+    if (m.startsWith("http_")) return json({ erro: "A Ceci está descansando um pouquinho. Tente de novo em instantes." }, 502);
     return json({ erro: "A Ceci demorou para responder. Tente de novo." }, 504);
   }
 }

@@ -83,7 +83,7 @@ tests/unit, tests/db    testes automatizados
 | **Cidades de SP** | Os 645 municípios do estado, com situação (em prospecção, em contato, núcleo ativo), responsável e contagem de associadas. |
 | **Redes sociais** | Instagram, TikTok e LinkedIn @cmecjovemsp: números mensais (seguidores, posts, alcance, engajamento) registrados por Marketing, gráficos e resumo dentro de Indicadores. |
 | **Acessos e contas** | E-mails autorizados a entrar (com papel e área) e contas oficiais com responsável, verificação em duas etapas e **onde** a senha está guardada (nunca a senha). |
-| **Ceci, a corujinha** | Assistente com IA para as associadas (plano de negócio, pitch, MEI, preço, próximo degrau da Jornada). Chave `ANTHROPIC_API_KEY` só no servidor, limite diário por pessoa, conversas não são gravadas, regras de segurança para menores. Associadas recebem o papel `associada` em Acessos e contas. |
+| **Ceci, a corujinha** | Assistente com IA para as associadas (plano de negócio, pitch, MEI, preço, próximo degrau da Jornada). IA gratuita via Groq (`GROQ_API_KEY`, plano Free; ou `ANTHROPIC_API_KEY`, pago), chave só no servidor, limite diário por pessoa, conversas não são gravadas, regras de segurança para menores. Associadas recebem o papel `associada` em Acessos e contas. |
 | **Configurações** | Papéis das usuárias, ativação/desativação de acesso, vínculo conta ↔ integrante, status institucionais, etapas da jornada e parâmetros. |
 | **Busca global e notificações** | Busca em todos os módulos respeitando permissões; notificações internas sem duplicidade. |
 

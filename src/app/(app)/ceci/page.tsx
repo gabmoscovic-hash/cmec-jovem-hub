@@ -32,7 +32,7 @@ export default async function Ceci() {
               <ul className="list-disc space-y-1 py-4 pl-9 pr-5 text-sm text-tinta-suave">{c.itens.map((i) => <li key={i}>{i}</li>)}</ul>
             </Cartao>
           ))}
-          <Aviso tom="ambar">A Ceci usa inteligência artificial e pode errar. As conversas não ficam salvas no Hub; o texto é processado pelo provedor de IA para gerar a resposta.</Aviso>
+          <Aviso tom="ambar">A Ceci usa inteligência artificial e pode errar. As conversas não ficam salvas no Hub; o texto é processado por um provedor de IA externo (Groq) só para gerar a resposta. Não envie dados pessoais.</Aviso>
         </aside>
       </div>
     </>
