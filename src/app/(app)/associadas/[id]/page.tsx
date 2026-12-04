@@ -68,12 +68,20 @@ export default async function PerfilAssociada({ params, searchParams }: { params
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
+          <Cartao titulo="Sobre ela" acao={edita && <Link href={`/associadas/${id}/editar`} className="text-sm text-rosa-700 hover:underline">Editar perfil</Link>}>
+            <Definicoes itens={[
+              ["Tem empresa?", a.possui_empresa === true ? `Sim${a.empresa ? ` — ${a.empresa}` : ""}` : a.possui_empresa === false ? "Não" : "A preencher"],
+              ["Mercado de interesse", a.area_interesse ?? "A preencher"],
+            ]} />
+            <p className="whitespace-pre-line border-t border-linha px-5 py-4 text-sm text-tinta-suave">{a.sobre || "Nenhuma descrição ainda."}</p>
+          </Cartao>
+
           <Cartao titulo="Informações cadastrais">
             <Definicoes itens={[
               ["Nome completo", a.nome_completo], ["Nome de preferência", a.nome_preferencia ?? "—"],
               ["Cidade / UF", [a.cidade, a.estado].filter(Boolean).join(" / ") || "—"], ["Data de entrada", f.data(a.data_entrada)],
-              ["Instituição de ensino", a.instituicao_ensino ?? "—"], ["Curso", a.curso ?? "—"],
-              ["Semestre / etapa de formação", a.etapa_formacao ?? "—"], ["Área de interesse", a.area_interesse ?? "—"],
+              ["Curso", a.curso ?? "—"],
+              ["Semestre / etapa de formação", a.etapa_formacao ?? "—"], ["Faculdade / escola", a.instituicao_ensino ?? "—"],
               ["Origem do contato", a.origem_contato ?? "—"], ["Responsável pelo acompanhamento", (a.membros_equipe as Rel<{ nome: string }>)?.nome ?? "—"],
               ["Interesses de desenvolvimento", a.interesses_desenvolvimento ?? "—"], ["Experiência com empreendedorismo", a.experiencia_empreendedorismo ?? "—"],
               ["Experiência em liderança", a.experiencia_lideranca ?? "—"], ["Última atualização", f.dataHora(a.updated_at)],
@@ -82,7 +90,7 @@ export default async function PerfilAssociada({ params, searchParams }: { params
 
           <Cartao titulo="Contato e consentimentos">
             {!pessoais ? (
-              <p className="p-5 text-sm text-tinta-suave">Dados de contato restritos à presidência, à vice-presidência e à responsável pelo acompanhamento.</p>
+              <p className="p-5 text-sm text-tinta-suave">Dados de contato restritos à presidência, a Relações Internas e à responsável pelo acompanhamento.</p>
             ) : !d ? <p className="p-5 text-sm text-tinta-suave">Nenhum dado de contato registrado.</p> : (
               <Definicoes itens={[
                 ["E-mail", d.email ?? "—"], ["Telefone", d.telefone ?? "—"],

@@ -19,11 +19,16 @@ export function camposAssociada(o: { status: Opcao[]; etapas: Opcao[]; membros: 
       { nome: "data_entrada", rotulo: "Data de entrada no programa", tipo: "data" },
       { nome: "origem_contato", rotulo: "Origem do contato ou recrutamento", placeholder: "Ex.: CMEC Jovem na Sua Escola, indicação, evento…" },
     ] },
+    { titulo: "Perfil", campos: [
+      { nome: "possui_empresa", rotulo: "Tem empresa?", tipo: "select", opcoes: [{ valor: "sim", rotulo: "Sim" }, { valor: "nao", rotulo: "Não" }] },
+      { nome: "empresa", rotulo: "Nome / área da empresa" },
+      { nome: "area_interesse", rotulo: "Mercado de interesse", placeholder: "Ex.: mercado financeiro, moda, tecnologia…" },
+      { nome: "sobre", rotulo: "Sobre ela", tipo: "textarea", inteira: true, ajuda: "Trajetória, objetivos, como pode contribuir. Não registre informações de saúde, financeiras ou familiares." },
+    ] },
     { titulo: "Formação e interesses", campos: [
       { nome: "instituicao_ensino", rotulo: "Instituição de ensino" },
       { nome: "curso", rotulo: "Curso" },
       { nome: "etapa_formacao", rotulo: "Semestre ou etapa de formação" },
-      { nome: "area_interesse", rotulo: "Área de interesse profissional" },
       { nome: "interesses_desenvolvimento", rotulo: "Interesses de desenvolvimento", tipo: "textarea" },
       { nome: "experiencia_empreendedorismo", rotulo: "Experiência com empreendedorismo", tipo: "textarea" },
       { nome: "experiencia_lideranca", rotulo: "Experiência em liderança", tipo: "textarea" },

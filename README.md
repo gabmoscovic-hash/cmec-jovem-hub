@@ -149,6 +149,7 @@ Migrações em `supabase/migrations/`:
 | `…0600_dados_iniciais.sql` | Status, etapas da jornada, parâmetros, presidência e vice-presidência, projetos iniciais **em planejamento** |
 | `…0700_areas_diretoria.sql` | Áreas da diretoria (`area_diretoria`), `acessos_previstos`, permissões de escrita por área, banco de prospecção, cidades, redes sociais, WhatsApp, agenda semanal, contas oficiais. **Adiciona valores a enums: aplique este arquivo sozinho.** |
 | `…0800_estrutura_real.sql` | Escada da Liderança, diretoria com áreas, projetos com área (podcast, almoços, identidade visual…), eventos em prospecção, documentos do Drive, agenda semanal inicial, contas oficiais (sem senhas) |
+| `…0900_perfil_associada.sql` | Perfil da associada: tem empresa?, qual empresa, mercado de interesse e “Sobre ela” (incluídos na anonimização) |
 
 **Relacionamentos principais** (muitos-para-muitos por tabelas intermediárias): associadas ↔ projetos (`projeto_participantes`), associadas ↔ eventos (`evento_participantes`), associadas ↔ trilhas (`trilha_inscricoes`), associadas ↔ oportunidades (`oportunidade_encaminhamentos`), projetos ↔ integrantes (`projeto_membros`), projetos/eventos ↔ parceiros, tarefas ↔ tarefas (`tarefa_dependencias`), reuniões ↔ integrantes.
 

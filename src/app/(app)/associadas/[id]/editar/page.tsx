@@ -28,7 +28,7 @@ export default async function EditarAssociada({ params }: { params: Promise<{ id
     <>
       <CabecalhoPagina titulo={`Editar · ${a.nome_preferencia || a.nome_completo}`}
         trilha={[{ rotulo: "Associadas", href: "/associadas" }, { rotulo: a.nome_preferencia || a.nome_completo, href: `/associadas/${id}` }]} />
-      {!incluiPessoais && <div className="mb-4"><Aviso tom="ambar">Os dados de contato desta participante são restritos à presidência, à vice-presidência e à responsável pelo acompanhamento.</Aviso></div>}
+      {!incluiPessoais && <div className="mb-4"><Aviso tom="ambar">Os dados de contato desta participante são restritos à presidência, a Relações Internas e à responsável pelo acompanhamento.</Aviso></div>}
       <Cartao>
         <Formulario acao={salvarAssociada}
           campos={[{ nome: "id", rotulo: "", tipo: "oculto" }, ...camposAssociada({
@@ -36,7 +36,7 @@ export default async function EditarAssociada({ params }: { params: Promise<{ id
             etapas: etapas.map((e) => ({ valor: e.id, rotulo: `${e.ordem}. ${e.nome}` })),
             membros, incluiPessoais,
           })]}
-          valores={{ ...a, ...(dp ?? {}), id, inclui_pessoais: "1" }} />
+          valores={{ ...a, ...(dp ?? {}), id, inclui_pessoais: "1", possui_empresa: a.possui_empresa === true ? "sim" : a.possui_empresa === false ? "nao" : "" }} />
       </Cartao>
     </>
   );
