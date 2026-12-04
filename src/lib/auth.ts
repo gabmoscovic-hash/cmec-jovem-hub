@@ -36,10 +36,12 @@ export const obterSessao = cache(async (): Promise<Sessao | null> => {
 });
 
 /** Exige sessão com papel autorizado; redireciona caso contrário. */
-export async function exigirSessao(permitido?: (a: Acesso) => boolean): Promise<Sessao> {
+/** Exige sessão; contas de associada só acessam a Ceci (o banco também as impede de ler o resto). */
+export async function exigirSessao(permitido?: (a: Acesso) => boolean, opcoes?: { permiteAssociada?: boolean }): Promise<Sessao> {
   const s = await obterSessao();
   if (!s) redirect("/login");
   if (s.papel === "sem_acesso") redirect("/aguardando-acesso");
+  if (s.papel === "associada" && !opcoes?.permiteAssociada) redirect("/ceci");
   if (permitido && !permitido(s)) redirect("/sem-permissao");
   return s;
 }

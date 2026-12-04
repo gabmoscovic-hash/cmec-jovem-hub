@@ -11,6 +11,7 @@ export const PAPEIS = [
   "coordenacao",
   "equipe",
   "consulta",
+  "associada",
 ] as const;
 export type Papel = (typeof PAPEIS)[number];
 
@@ -22,6 +23,7 @@ export const ROTULO_PAPEL: Record<Papel, string> = {
   coordenacao: "Coordenação de projetos",
   equipe: "Equipe operacional",
   consulta: "Consulta institucional",
+  associada: "Associada (conversa com a Ceci)",
 };
 
 export const ePapel = (v: unknown): v is Papel => typeof v === "string" && (PAPEIS as readonly string[]).includes(v);
@@ -41,7 +43,10 @@ export type Acesso = { papel: Papel; area: Area | null };
 
 /** Acesso total: somente a presidência. */
 export const eGestao = (a: Acesso) => a.papel === "presidencia";
-export const podeLer = (a: Acesso) => a.papel !== "sem_acesso";
+export const podeLer = (a: Acesso) => a.papel !== "sem_acesso" && a.papel !== "associada";
+/** Associadas entram no Hub só para conversar com a Ceci. */
+export const eAssociada = (a: Acesso) => a.papel === "associada";
+export const podeUsarCeci = (a: Acesso) => a.papel !== "sem_acesso";
 export const podeEditar = (a: Acesso) => ["presidencia", "vice_presidencia", "coordenacao", "equipe"].includes(a.papel);
 /** Presidência, ou integrante (vice/coordenação/equipe) da área indicada. Espelha app.pode_area(). */
 export const podeArea = (a: Acesso, area: Area | null | undefined) =>

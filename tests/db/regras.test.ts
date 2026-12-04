@@ -329,3 +329,15 @@ describe("trilhas, parcerias, oportunidades e documentos", () => {
     expect(cons.rows.some((x) => x.tipo === "Associada")).toBe(false);
   });
 });
+
+describe("Ceci", () => {
+  it("associada só conversa com a Ceci: não lê dados e tem limite diário", async () => {
+    const id = await criarUsuaria(db, "associada", "Associada Ceci");
+    expect((await insere(id, `select * from projetos`)).rowCount).toBe(0);
+    expect((await insere(id, `select * from membros_equipe`)).rowCount).toBe(0);
+    expect((await insere(id, `select ceci_registrar_uso(2) n`)).rows[0].n).toBe(1);
+    expect((await insere(id, `select ceci_registrar_uso(2) n`)).rows[0].n).toBe(2);
+    await expect(insere(id, `select ceci_registrar_uso(2)`)).rejects.toThrow(/Limite/);
+    await expect(insere(u.semAcesso, `select ceci_registrar_uso(5)`)).rejects.toThrow(/Sem acesso/);
+  });
+});

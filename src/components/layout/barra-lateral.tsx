@@ -6,13 +6,13 @@ import { useEffect, useState } from "react";
 import clsx from "clsx";
 import {
   CalendarDays, ChartColumn, FileText, FolderKanban, GraduationCap, Handshake, LayoutDashboard, ListChecks,
-  Megaphone, Menu, NotebookPen, Route, Settings, Sparkles, UserCog, Users, X, Database, MessageCircle, MapPin, AtSign, KeyRound, type LucideIcon,
+  Megaphone, Menu, NotebookPen, Route, Settings, Sparkles, UserCog, Users, X, Database, MessageCircle, MapPin, AtSign, KeyRound, Bird, type LucideIcon,
 } from "lucide-react";
 import type { GrupoNav } from "./navegacao";
 
 const ICONES: Record<string, LucideIcon> = {
   CalendarDays, ChartColumn, FileText, FolderKanban, GraduationCap, Handshake, LayoutDashboard, ListChecks,
-  Megaphone, NotebookPen, Route, Settings, Sparkles, UserCog, Users, Database, MessageCircle, MapPin, AtSign, KeyRound,
+  Megaphone, NotebookPen, Route, Settings, Sparkles, UserCog, Users, Database, MessageCircle, MapPin, AtSign, KeyRound, Bird,
 };
 
 function Marca() {

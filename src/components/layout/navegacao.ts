@@ -1,10 +1,11 @@
 import type { Acesso } from "@/lib/permissoes";
-import { eGestao, podeEditar, podeVerAssociadas, podeEditarInternas } from "@/lib/permissoes";
+import { eAssociada, eGestao, podeEditar, podeEditarInternas, podeVerAssociadas } from "@/lib/permissoes";
 
 export type ItemNav = { href: string; rotulo: string; icone: string };
 export type GrupoNav = { titulo: string; itens: ItemNav[] };
 
 export function navegacaoPara(a: Acesso): GrupoNav[] {
+  if (eAssociada(a)) return [{ titulo: "", itens: [{ href: "/ceci", rotulo: "Ceci, a corujinha", icone: "Bird" }] }];
   const pessoas: ItemNav[] = [
     ...(podeVerAssociadas(a) ? [
       { href: "/associadas", rotulo: "Associadas", icone: "Users" },
@@ -28,6 +29,7 @@ export function navegacaoPara(a: Acesso): GrupoNav[] {
     ] },
     { titulo: "Relacionamento", itens: [
       ...(podeEditar(a) ? [{ href: "/whatsapp", rotulo: "Grupo do WhatsApp", icone: "MessageCircle" }] : []),
+      { href: "/ceci", rotulo: "Ceci, a corujinha", icone: "Bird" },
       { href: "/parcerias", rotulo: "Parcerias", icone: "Handshake" },
       { href: "/cidades", rotulo: "Cidades de SP", icone: "MapPin" },
       { href: "/comunicacao", rotulo: "Comunicação", icone: "Megaphone" },

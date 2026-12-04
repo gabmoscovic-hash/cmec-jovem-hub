@@ -5,7 +5,7 @@ import { exigirSessao } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/server";
 
 export default async function LayoutApp({ children }: { children: React.ReactNode }) {
-  const sessao = await exigirSessao();
+  const sessao = await exigirSessao(undefined, { permiteAssociada: true });
   const supabase = await criarClienteServidor();
   const { count } = await supabase.from("notificacoes").select("id", { count: "exact", head: true }).is("lida_em", null);
   return (

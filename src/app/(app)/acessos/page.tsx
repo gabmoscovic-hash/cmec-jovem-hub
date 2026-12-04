@@ -33,7 +33,7 @@ export default async function Acessos({ searchParams }: { searchParams: Promise<
     { nome: "dois_fatores", rotulo: "Verificação em duas etapas", obrigatorio: true, placeholder: "ativa / a configurar" },
     { nome: "onde_senha", rotulo: "Onde a senha está guardada", inteira: true, ajuda: "Ex.: gerenciador de senhas da diretoria. Nunca escreva a senha aqui." },
   ];
-  const opcoesPapel = (["presidencia", "vice_presidencia", "coordenacao", "equipe", "consulta"] as const).map((p) => ({ valor: p, rotulo: ROTULO_PAPEL[p] }));
+  const opcoesPapel = (["presidencia", "vice_presidencia", "coordenacao", "equipe", "consulta", "associada"] as const).map((p) => ({ valor: p, rotulo: ROTULO_PAPEL[p] }));
   const contaDe = new Map((perfis.data ?? []).map((p) => [String(p.email).toLowerCase(), p]));
 
   return (

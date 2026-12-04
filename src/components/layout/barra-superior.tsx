@@ -21,14 +21,14 @@ export function BarraSuperior({ sessao, naoLidas }: { sessao: Sessao; naoLidas: 
 
   return (
     <header className="nao-imprimir sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-linha bg-superficie/90 pl-16 pr-4 backdrop-blur lg:px-8">
-      <form action="/busca" method="get" role="search" className="relative max-w-md flex-1">
+      {sessao.papel === "associada" ? <div className="flex-1" /> : <form action="/busca" method="get" role="search" className="relative max-w-md flex-1">
         <label htmlFor="busca-global" className="sr-only">Buscar no Hub</label>
         <Search className="pointer-events-none absolute left-3 top-2.5 size-4 text-tinta-fraca" aria-hidden />
         <input id="busca-global" name="q" type="search" placeholder="Buscar associadas, projetos, eventos…" minLength={2}
           className="campo h-9 bg-fundo py-1.5 pl-9 text-sm" />
-      </form>
+      </form>}
       <div className="ml-auto flex items-center gap-1.5">
-        <details className="relative">
+        {sessao.papel !== "associada" && <details className="relative">
           <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-lg bg-rosa-600 px-3 py-2 text-sm font-medium text-white hover:bg-rosa-700">
             <Plus className="size-4" aria-hidden /><span className="hidden sm:inline">Novo</span><span className="sr-only sm:hidden">Ações rápidas</span>
           </summary>
@@ -37,11 +37,11 @@ export function BarraSuperior({ sessao, naoLidas }: { sessao: Sessao; naoLidas: 
               <li key={a.href}><Link href={a.href} className="block rounded-lg px-3 py-2 text-sm text-tinta hover:bg-rosa-50">{a.rotulo}</Link></li>
             ))}
           </ul>
-        </details>
-        <Link href="/notificacoes" className="relative rounded-lg p-2 text-tinta-suave hover:bg-fundo" aria-label={`Notificações${naoLidas ? `: ${naoLidas} não lidas` : ""}`}>
+        </details>}
+        {sessao.papel !== "associada" && <Link href="/notificacoes" className="relative rounded-lg p-2 text-tinta-suave hover:bg-fundo" aria-label={`Notificações${naoLidas ? `: ${naoLidas} não lidas` : ""}`}>
           <Bell className="size-5" aria-hidden />
           {naoLidas > 0 && <span className="absolute right-1 top-1 grid min-w-4 place-items-center rounded-full bg-rosa-600 px-1 text-[10px] font-semibold text-white">{naoLidas > 9 ? "9+" : naoLidas}</span>}
-        </Link>
+        </Link>}
         <details className="relative">
           <summary className="flex cursor-pointer list-none items-center gap-2 rounded-lg p-1 pr-2 hover:bg-fundo">
             <span className="grid size-8 place-items-center rounded-full bg-rosa-100 text-xs font-semibold text-rosa-700" aria-hidden>{iniciais}</span>

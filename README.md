@@ -83,6 +83,7 @@ tests/unit, tests/db    testes automatizados
 | **Cidades de SP** | Os 645 municípios do estado, com situação (em prospecção, em contato, núcleo ativo), responsável e contagem de associadas. |
 | **Redes sociais** | Instagram, TikTok e LinkedIn @cmecjovemsp: números mensais (seguidores, posts, alcance, engajamento) registrados por Marketing, gráficos e resumo dentro de Indicadores. |
 | **Acessos e contas** | E-mails autorizados a entrar (com papel e área) e contas oficiais com responsável, verificação em duas etapas e **onde** a senha está guardada (nunca a senha). |
+| **Ceci, a corujinha** | Assistente com IA para as associadas (plano de negócio, pitch, MEI, preço, próximo degrau da Jornada). Chave `ANTHROPIC_API_KEY` só no servidor, limite diário por pessoa, conversas não são gravadas, regras de segurança para menores. Associadas recebem o papel `associada` em Acessos e contas. |
 | **Configurações** | Papéis das usuárias, ativação/desativação de acesso, vínculo conta ↔ integrante, status institucionais, etapas da jornada e parâmetros. |
 | **Busca global e notificações** | Busca em todos os módulos respeitando permissões; notificações internas sem duplicidade. |
 
@@ -150,6 +151,7 @@ Migrações em `supabase/migrations/`:
 | `…0700_areas_diretoria.sql` | Áreas da diretoria (`area_diretoria`), `acessos_previstos`, permissões de escrita por área, banco de prospecção, cidades, redes sociais, WhatsApp, agenda semanal, contas oficiais. **Adiciona valores a enums: aplique este arquivo sozinho.** |
 | `…0800_estrutura_real.sql` | Escada da Liderança, diretoria com áreas, projetos com área (podcast, almoços, identidade visual…), eventos em prospecção, documentos do Drive, agenda semanal inicial, contas oficiais (sem senhas) |
 | `…0900_perfil_associada.sql` | Perfil da associada: tem empresa?, qual empresa, mercado de interesse e “Sobre ela” (incluídos na anonimização) |
+| `…1000_ceci.sql` | Papel `associada` (entra só para conversar com a Ceci; não lê nenhum outro dado) e limite diário de mensagens. **Adiciona valor a enum.** |
 
 **Relacionamentos principais** (muitos-para-muitos por tabelas intermediárias): associadas ↔ projetos (`projeto_participantes`), associadas ↔ eventos (`evento_participantes`), associadas ↔ trilhas (`trilha_inscricoes`), associadas ↔ oportunidades (`oportunidade_encaminhamentos`), projetos ↔ integrantes (`projeto_membros`), projetos/eventos ↔ parceiros, tarefas ↔ tarefas (`tarefa_dependencias`), reuniões ↔ integrantes.
 
