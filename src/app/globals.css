@@ -1,26 +1,63 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Identidade CMEC Jovem Hub — rosa como destaque, neutros sofisticados. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --color-fundo: #faf8f6;
+  --color-superficie: #ffffff;
+  --color-linha: #ebe6e3;
+  --color-linha-forte: #d9d2ce;
+  --color-tinta: #26242a;
+  --color-tinta-suave: #5f5b63;
+  --color-tinta-fraca: #8a858d;
+
+  --color-rosa-50: #fdf3f7;
+  --color-rosa-100: #fae6ef;
+  --color-rosa-200: #f4cadc;
+  --color-rosa-300: #e9a1bf;
+  --color-rosa-500: #c94f83;
+  --color-rosa-600: #b03a6c;   /* ações principais — contraste AA com branco */
+  --color-rosa-700: #922d59;
+
+  --color-verde-50: #eef7f2;
+  --color-verde-700: #276749;
+  --color-ambar-50: #fdf6e7;
+  --color-ambar-700: #8a5a00;
+  --color-vermelho-50: #fcefee;
+  --color-vermelho-700: #a3352f;
+  --color-azul-50: #eef3fa;
+  --color-azul-700: #2f5687;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html { color-scheme: light; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-fundo);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-rosa-600);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.campo {
+  @apply w-full rounded-lg border border-linha-forte bg-superficie px-3 py-2 text-[15px] text-tinta placeholder:text-tinta-fraca
+    transition focus:border-rosa-500 focus:outline-none focus:ring-2 focus:ring-rosa-100 disabled:bg-fundo disabled:text-tinta-fraca;
+}
+.campo[aria-invalid="true"] { @apply border-vermelho-700 ring-2 ring-vermelho-50; }
+
+.tabela { @apply w-full text-left text-sm; }
+.tabela th { @apply whitespace-nowrap border-b border-linha px-4 py-2.5 text-xs font-medium uppercase tracking-wide text-tinta-fraca; }
+.tabela td { @apply border-b border-linha px-4 py-3 align-top; }
+.tabela tbody tr:last-child td { @apply border-b-0; }
+.tabela tbody tr:hover { @apply bg-rosa-50/40; }
+
+@media print {
+  .nao-imprimir { display: none !important; }
+  body { background: white; }
+  .quebra-pagina { break-before: page; }
 }
