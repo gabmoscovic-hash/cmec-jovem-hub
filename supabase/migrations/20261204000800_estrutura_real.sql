@@ -63,6 +63,12 @@ insert into public.eventos (nome, descricao, categoria, status)
 select 'Liberdade para Empreender', 'Evento em prospecção.', 'encontro', 'em_prospeccao'
 where not exists (select 1 from public.eventos where nome = 'Liberdade para Empreender');
 
+insert into public.eventos (nome, descricao, categoria, inicio, local, formato, status, projeto_id)
+select 'Almoço das associadas', 'Almoço informal de networking. 12 confirmadas. Horário a confirmar (registrado provisoriamente ao meio-dia).',
+       'networking', '2026-12-09 12:00-03', 'Piccini', 'presencial', 'confirmado',
+       (select id from public.projetos where nome = 'Almoços e encontros informais')
+where not exists (select 1 from public.eventos where nome = 'Almoço das associadas' and inicio::date = '2026-12-09');
+
 -- Documentos (pasta "CMEC jovem" no Google Drive)
 insert into public.documentos (nome, categoria, url_externa, classificacao) values
   ('Princípios Norteadores CMEC Jovem SP', 'regimentos', 'https://docs.google.com/document/d/1AuTjHGf1iwHWdCqzeAnvGc2OyzWXeBtj_klo1ApWjGc/edit', 'interno'),
