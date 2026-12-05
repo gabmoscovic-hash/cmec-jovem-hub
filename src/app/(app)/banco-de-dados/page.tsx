@@ -16,6 +16,7 @@ const campos: CampoDef[] = [
   { nome: "nome_completo", rotulo: "Nome completo", obrigatorio: true },
   { nome: "apelido", rotulo: "Apelido" },
   { nome: "faculdade", rotulo: "Faculdade / escola" },
+  { nome: "cidade", rotulo: "Cidade" },
   { nome: "idade", rotulo: "Idade", tipo: "numero" },
   { nome: "indicacao", rotulo: "Indicação" },
   { nome: "quem_enviou", rotulo: "Quem enviou" },
@@ -30,7 +31,7 @@ export default async function BancoDeDados({ searchParams }: { searchParams: Pro
   const s = await criarClienteServidor();
   let q = s.from("prospeccao").select("*", { count: "exact" });
   const termo = param(sp, "q") ? termoSeguro(param(sp, "q")!) : null;
-  if (termo) q = q.or(`nome_completo.ilike.%${termo}%,apelido.ilike.%${termo}%,faculdade.ilike.%${termo}%`);
+  if (termo) q = q.or(`nome_completo.ilike.%${termo}%,apelido.ilike.%${termo}%,faculdade.ilike.%${termo}%,cidade.ilike.%${termo}%`);
   if (param(sp, "faixa") === "menores") q = q.lt("idade", 18);
   if (param(sp, "faixa") === "essencia") q = q.gte("idade", 15).lte("idade", 18);
   if (param(sp, "faixa") === "lideranca") q = q.gte("idade", 19).lte("idade", 24);
@@ -54,7 +55,7 @@ export default async function BancoDeDados({ searchParams }: { searchParams: Pro
 
       <Cartao>
         <Filtros base="/banco-de-dados" params={sp} filtros={[
-          { nome: "q", rotulo: "Buscar", tipo: "busca", placeholder: "Nome, apelido ou faculdade" },
+          { nome: "q", rotulo: "Buscar", tipo: "busca", placeholder: "Nome, apelido, faculdade ou cidade" },
           { nome: "faixa", rotulo: "Idade", tipo: "select", opcoes: [
             { valor: "essencia", rotulo: "15 a 18 (Essência)" }, { valor: "lideranca", rotulo: "19 a 24 (Liderança)" }, { valor: "menores", rotulo: "Menores de 18" }] },
           { nome: "situacao", rotulo: "Situação", tipo: "select", opcoes: [
@@ -65,7 +66,7 @@ export default async function BancoDeDados({ searchParams }: { searchParams: Pro
         ) : (
           <div className="overflow-x-auto">
             <table className="tabela">
-              <thead><tr><th>Nome</th><th>Idade</th><th className="hidden md:table-cell">Faculdade / escola</th><th className="hidden lg:table-cell">Indicação</th><th>Contato</th><th /></tr></thead>
+              <thead><tr><th>Nome</th><th>Idade</th><th className="hidden md:table-cell">Faculdade / escola</th><th className="hidden md:table-cell">Cidade</th><th className="hidden lg:table-cell">Indicação</th><th>Contato</th><th /></tr></thead>
               <tbody>{data.map((p) => (
                 <tr key={p.id}>
                   <td>
@@ -77,6 +78,7 @@ export default async function BancoDeDados({ searchParams }: { searchParams: Pro
                   </td>
                   <td className="tabular-nums">{p.idade ?? "—"}</td>
                   <td className="hidden text-tinta-suave md:table-cell">{p.faculdade ?? "—"}</td>
+                  <td className="hidden text-tinta-suave md:table-cell">{p.cidade ?? "—"}</td>
                   <td className="hidden text-tinta-suave lg:table-cell">{p.indicacao ?? "—"}{p.quem_enviou && <p className="text-xs text-tinta-fraca">enviado por {p.quem_enviou}</p>}</td>
                   <td className="text-xs">{p.email && <p>{p.email}</p>}{p.telefone && <p className="tabular-nums">{p.telefone}</p>}</td>
                   <td className="whitespace-nowrap text-right">

@@ -49,7 +49,7 @@ async function excluirSimples(permitido: (a: Acesso) => boolean, tabela: Tabela,
 
 // --- Banco de dados (prospecção) — Relações Internas -----------------------
 const esquemaProspeccao = z.object({
-  id: v.id(), nome_completo: v.obrigatorio("o nome", 200), apelido: v.texto(80), faculdade: v.texto(200),
+  id: v.id(), nome_completo: v.obrigatorio("o nome", 200), apelido: v.texto(80), faculdade: v.texto(200), cidade: v.texto(120),
   idade: z.preprocess((x) => (x === "" || x == null ? null : Number(x)), z.number().int().min(10, "Idade inválida.").max(99, "Idade inválida.").nullable()),
   indicacao: v.texto(200), email: v.email(), telefone: v.texto(40), quem_enviou: v.texto(120), observacoes: v.texto(),
 });
