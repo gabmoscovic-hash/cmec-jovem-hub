@@ -49,7 +49,7 @@ export function rotulo(mapa: Record<string, string>, v: string | null | undefine
 }
 
 /** Tom visual de cada situação (usado pelo componente Selo). */
-export type Tom = "neutro" | "rosa" | "verde" | "ambar" | "vermelho" | "azul";
+export type Tom = "neutro" | "rosa" | "verde" | "ambar" | "vermelho" | "azul" | "roxo";
 export const TOM: Record<string, Tom> = {
   ativo: "verde", concluido: "verde", concluida: "verde", realizado: "verde", publicado: "verde", confirmada: "verde", manutencao: "verde", aberta: "verde", ativa: "verde",
   em_andamento: "azul", em_desenvolvimento: "azul", em_preparacao: "azul", confirmado: "azul", agendado: "azul", aprovado: "azul", inscricoes_abertas: "azul", negociacao: "azul", proposta: "azul", em_conversa: "azul",

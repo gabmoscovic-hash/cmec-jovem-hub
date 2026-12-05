@@ -27,7 +27,13 @@
   --color-vermelho-50: #fcefee;
   --color-vermelho-700: #a3352f;
   --color-azul-50: #eef3fa;
+  --color-azul-200: #c9d9ef;
+  --color-azul-500: #3f73b8;
   --color-azul-700: #2f5687;
+  --color-roxo-50: #f4f0fb;
+  --color-roxo-200: #dacdf1;
+  --color-roxo-500: #7a4fc2;
+  --color-roxo-700: #5b3596;
 }
 
 html { color-scheme: light; }

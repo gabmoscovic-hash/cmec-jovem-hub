@@ -7,6 +7,7 @@ import { podeCriarProjeto } from "@/lib/permissoes";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { opcoesMembros } from "@/lib/dados";
 import * as f from "@/lib/formato";
+import { TOM_AREA } from "@/lib/cores-area";
 import { AREA, PRIORIDADE, PROJETO_STATUS, SITUACAO_MANUAL, opcoes, rotulo } from "@/lib/rotulos";
 import { Barra, CabecalhoPagina, Cartao, LinkBotao, Selo, Vazio } from "@/components/ui/basicos";
 import { Filtros, param, termoSeguro, type Params } from "@/components/ui/listas";
@@ -58,7 +59,7 @@ export default async function Projetos({ searchParams }: { searchParams: Promise
                   <td className="max-w-sm">
                     <Link href={`/projetos/${p.id}`} className="font-medium hover:text-rosa-700">{p.nome}</Link>
                     <div className="mt-1 flex flex-wrap gap-1">
-                      <Selo tom="neutro">{rotulo(AREA, p.area)}</Selo>
+                      <Selo tom={TOM_AREA[p.area ?? ""] ?? "neutro"}>{rotulo(AREA, p.area)}</Selo>
                       <Selo valor={p.prioridade}>Prioridade {rotulo(PRIORIDADE, p.prioridade).toLowerCase()}</Selo>
                       {p.situacao_manual && <Selo valor={p.situacao_manual}>{rotulo(SITUACAO_MANUAL, p.situacao_manual)}</Selo>}
                       
@@ -87,7 +88,7 @@ export default async function Projetos({ searchParams }: { searchParams: Promise
                     <ul className="space-y-2">{itens.map((p) => (
                       <li key={p.id} className="rounded-lg bg-superficie p-3 ring-1 ring-linha">
                         <Link href={`/projetos/${p.id}`} className="text-sm font-medium hover:text-rosa-700">{p.nome}</Link>
-                        <p className="mb-2 text-xs text-tinta-fraca">{rotulo(AREA, p.area)} · {p.responsavel_nome ?? "Sem responsável"}</p>
+                        <p className="mb-2 flex flex-wrap items-center gap-1.5 text-xs text-tinta-fraca"><Selo tom={TOM_AREA[p.area ?? ""] ?? "neutro"}>{rotulo(AREA, p.area)}</Selo> {p.responsavel_nome ?? "Sem responsável"}</p>
                         <Barra valor={p.progresso_calculado} />
                       </li>
                     ))}</ul>

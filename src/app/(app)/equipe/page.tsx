@@ -5,7 +5,8 @@ import { exigirSessao } from "@/lib/auth";
 import { podeGerirEquipe } from "@/lib/permissoes";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import * as f from "@/lib/formato";
-import { SITUACAO_MEMBRO, opcoes, rotulo } from "@/lib/rotulos";
+import { AREA, SITUACAO_MEMBRO, opcoes, rotulo } from "@/lib/rotulos";
+import { TOM_AREA } from "@/lib/cores-area";
 import { Aviso, CabecalhoPagina, Cartao, Selo, Vazio } from "@/components/ui/basicos";
 import { BotaoAcao, Expansivel, Formulario, type CampoDef } from "@/components/ui/formulario";
 import { param, type Params } from "@/components/ui/listas";
@@ -70,7 +71,7 @@ export default async function Equipe({ searchParams }: { searchParams: Promise<P
                 const proj = (projetos ?? []).filter((p) => p.responsavel_id === m.id);
                 return (
                   <tr key={m.id}>
-                    <td><p className="font-medium">{m.nome}</p>{m.email && <p className="text-xs text-tinta-fraca">{m.email}</p>}{!m.perfil_id && <p className="text-xs text-tinta-fraca">Sem conta vinculada</p>}</td>
+                    <td><p className="flex items-center gap-2 font-medium">{m.nome}{m.area && m.area !== "presidencia" && <Selo tom={TOM_AREA[m.area] ?? "neutro"}>{rotulo(AREA, m.area)}</Selo>}</p>{m.email && <p className="text-xs text-tinta-fraca">{m.email}</p>}{!m.perfil_id && <p className="text-xs text-tinta-fraca">Sem conta vinculada</p>}</td>
                     <td className="max-w-xs"><p>{m.cargo}</p>{m.descricao ? <p className="mt-0.5 whitespace-pre-line text-xs text-tinta-suave">{m.descricao}</p> : gere && <Link href={`/equipe?editar=${m.id}`} className="text-xs text-rosa-700 hover:underline">+ adicionar descrição</Link>}</td>
                     <td><Selo valor={m.situacao}>{rotulo(SITUACAO_MEMBRO, m.situacao)}</Selo></td>
                     <td className="text-tinta-suave">{proj.length ? proj.map((p) => <Link key={p.id} href={`/projetos/${p.id}`} className="block hover:text-rosa-700">{p.nome}</Link>) : "—"}</td>

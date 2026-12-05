@@ -50,6 +50,7 @@ const estiloTom: Record<Tom, string> = {
   ambar: "bg-ambar-50 text-ambar-700 ring-ambar-700/20",
   vermelho: "bg-vermelho-50 text-vermelho-700 ring-vermelho-700/20",
   azul: "bg-azul-50 text-azul-700 ring-azul-700/20",
+  roxo: "bg-roxo-50 text-roxo-700 ring-roxo-700/20",
 };
 export function Selo({ children, tom, valor }: { children: ReactNode; tom?: Tom; valor?: string | null }) {
   const t = tom ?? (valor ? TOM[valor] : undefined) ?? "neutro";

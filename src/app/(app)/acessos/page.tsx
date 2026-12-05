@@ -5,6 +5,7 @@ import { exigirSessao } from "@/lib/auth";
 import { ROTULO_PAPEL, eGestao, podeEditar } from "@/lib/permissoes";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { opcoesMembros } from "@/lib/dados";
+import { TOM_AREA } from "@/lib/cores-area";
 import { AREA, rotulo, opcoes } from "@/lib/rotulos";
 import { Aviso, CabecalhoPagina, Cartao, Selo, Vazio } from "@/components/ui/basicos";
 import { BotaoAcao, Expansivel, Formulario, type CampoDef } from "@/components/ui/formulario";
@@ -54,7 +55,7 @@ export default async function Acessos({ searchParams }: { searchParams: Promise<
                 <tr key={a.email}>
                   <td><p className="font-medium">{a.nome}</p><p className="text-xs text-tinta-fraca">{a.email}</p></td>
                   <td>{rotulo(ROTULO_PAPEL, a.papel)}</td>
-                  <td>{a.papel === "presidencia" ? <Selo tom="rosa">Tudo</Selo> : a.area ? rotulo(AREA, a.area) : "—"}</td>
+                  <td>{a.papel === "presidencia" ? <Selo tom="rosa">Tudo</Selo> : a.area ? <Selo tom={TOM_AREA[a.area] ?? "neutro"}>{rotulo(AREA, a.area)}</Selo> : "—"}</td>
                   <td>{conta ? <Selo tom={conta.ativo ? "verde" : "neutro"}>{conta.ativo ? "Sim, ativa" : "Desativada"}</Selo> : <Selo tom="ambar">Aguardando convite</Selo>}</td>
                   <td className="text-right">{a.email !== sessao.email?.toLowerCase() && <BotaoAcao acao={excluirAcessoPrevisto} rotulo="Remover" confirmar="Remover autorização? (a conta existente continua; desative em Configurações)" campos={{ email: a.email }} variante="fantasma" />}</td>
                 </tr>

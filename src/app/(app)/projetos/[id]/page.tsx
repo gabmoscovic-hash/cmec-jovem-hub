@@ -8,6 +8,7 @@ import { criarClienteServidor } from "@/lib/supabase/server";
 import { opcoesAssociadas } from "@/lib/dados";
 import * as f from "@/lib/formato";
 import { hojeISO } from "@/lib/regras";
+import { TOM_AREA } from "@/lib/cores-area";
 import { AREA, FUNCAO_PARTICIPANTE, PRIORIDADE, PROJETO_STATUS, REGISTRO_PROJETO, SITUACAO_MANUAL, TAREFA_STATUS, opcoes, rotulo } from "@/lib/rotulos";
 import { Aviso, Barra, CabecalhoPagina, Cartao, Definicoes, LinkBotao, Selo } from "@/components/ui/basicos";
 import { BotaoAcao, Formulario } from "@/components/ui/formulario";
@@ -50,7 +51,7 @@ export default async function DetalheProjeto({ params, searchParams }: { params:
       <CabecalhoPagina titulo={p.nome} trilha={[{ rotulo: "Projetos", href: "/projetos" }]}
         descricao={<span className="flex flex-wrap gap-2">
           <Selo valor={p.status}>{rotulo(PROJETO_STATUS, p.status)}</Selo>
-          {p.area && <Selo tom="neutro">Área: {rotulo(AREA, p.area)}</Selo>}
+          {p.area && <Selo tom={TOM_AREA[p.area] ?? "neutro"}>Área: {rotulo(AREA, p.area)}</Selo>}
           <Selo valor={p.prioridade}>Prioridade {rotulo(PRIORIDADE, p.prioridade).toLowerCase()}</Selo>
           {p.arquivado_em && <Selo tom="neutro">Arquivado</Selo>}
         </span>}

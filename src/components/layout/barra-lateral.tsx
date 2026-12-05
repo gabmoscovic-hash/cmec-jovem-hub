@@ -9,6 +9,7 @@ import {
   Megaphone, Menu, NotebookPen, Route, Settings, Sparkles, UserCog, Users, X, Database, MessageCircle, MapPin, AtSign, KeyRound, Bird, type LucideIcon,
 } from "lucide-react";
 import type { GrupoNav } from "./navegacao";
+import { AREA_DA_ABA, LEGENDA_AREAS, PONTO_AREA } from "@/lib/cores-area";
 
 const ICONES: Record<string, LucideIcon> = {
   CalendarDays, ChartColumn, FileText, FolderKanban, GraduationCap, Handshake, LayoutDashboard, ListChecks,
@@ -43,7 +44,8 @@ function Lista({ grupos, ativo }: { grupos: GrupoNav[]; ativo: (h: string) => bo
                     className={clsx("flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm transition",
                       sel ? "bg-rosa-50 font-medium text-rosa-700" : "text-tinta-suave hover:bg-fundo hover:text-tinta")}>
                     <Icone className={clsx("size-[18px]", sel ? "text-rosa-600" : "text-tinta-fraca")} aria-hidden />
-                    {i.rotulo}
+                    <span className="flex-1">{i.rotulo}</span>
+                    {AREA_DA_ABA[i.href] && <span className={clsx("size-2 rounded-full", PONTO_AREA[AREA_DA_ABA[i.href]])} aria-hidden />}
                   </Link>
                 </li>
               );
@@ -51,6 +53,17 @@ function Lista({ grupos, ativo }: { grupos: GrupoNav[]; ativo: (h: string) => bo
           </ul>
         </div>
       ))}
+      <div className="mx-3 border-t border-linha pt-3">
+        <p className="mb-1.5 text-[11px] font-medium uppercase tracking-wider text-tinta-fraca">Áreas</p>
+        <ul className="space-y-1 text-xs text-tinta-suave">
+          {LEGENDA_AREAS.map((l) => (
+            <li key={l.area} className="flex items-center gap-2">
+              <span className={clsx("size-2 rounded-full", PONTO_AREA[l.area])} aria-hidden />
+              {l.rotulo} · {l.pessoa}
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   );
 }

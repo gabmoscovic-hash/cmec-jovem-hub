@@ -1,8 +1,9 @@
 import { criarClienteServidor } from "@/lib/supabase/server";
 import type { Sessao } from "@/lib/auth";
 import { eGestao, podeEditar } from "@/lib/permissoes";
+import { CARTAO_AREA, TOM_AREA } from "@/lib/cores-area";
 import { AREA, DIA_SEMANA, rotulo } from "@/lib/rotulos";
-import { Cartao } from "@/components/ui/basicos";
+import { Cartao, Selo } from "@/components/ui/basicos";
 import { BotaoAcao, Expansivel, Formulario } from "@/components/ui/formulario";
 import { excluirAgenda, salvarAgenda } from "@/app/acoes/modulos";
 
@@ -27,9 +28,9 @@ export async function AgendaSemanal({ sessao }: { sessao: Sessao }) {
           const pode = eGestao(sessao) || (podeEditar(sessao) && minha);
           const doMembro = (itens ?? []).filter((i) => i.membro_id === m.id);
           return (
-            <section key={m.id} className={minha ? "rounded-xl bg-rosa-50/60 p-3 ring-1 ring-rosa-200" : "rounded-xl bg-fundo p-3 ring-1 ring-linha"}>
+            <section key={m.id} className={`rounded-xl p-3 ring-1 ${CARTAO_AREA[m.area ?? ""] ?? "bg-fundo ring-linha"}${minha ? " ring-2" : ""}`}>
               <h3 className="text-sm font-semibold">{m.nome}</h3>
-              <p className="mb-2 text-xs text-tinta-fraca">{m.area ? rotulo(AREA, m.area) : m.cargo}</p>
+              <p className="mb-2 text-xs text-tinta-fraca">{m.area ? <Selo tom={TOM_AREA[m.area] ?? "neutro"}>{rotulo(AREA, m.area)}</Selo> : m.cargo}</p>
               <ul className="space-y-1.5 text-sm">{diasUsados.map((d) => {
                 const doDia = doMembro.filter((i) => String(i.dia_semana) === d);
                 if (!doDia.length) return null;
