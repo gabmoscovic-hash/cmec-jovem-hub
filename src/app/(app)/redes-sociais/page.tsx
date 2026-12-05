@@ -18,6 +18,13 @@ const PERFIS = [
   { rede: "linkedin", url: "https://www.linkedin.com/search/results/all/?keywords=cmecjovemsp" },
 ] as const;
 
+const LINKS_OFICIAIS = [
+  { nome: "Linktree", url: "https://linktr.ee/cmecjovemsp" },
+  { nome: "Instagram", url: "https://www.instagram.com/cmecjovemsp/" },
+  { nome: "TikTok", url: "https://www.tiktok.com/@cmecjovemsp" },
+  { nome: "Facebook", url: "https://www.facebook.com/Cmecjovemsp" },
+] as const;
+
 const campos: CampoDef[] = [
   { nome: "rede", rotulo: "Rede", tipo: "select", opcoes: opcoes.rede, obrigatorio: true },
   { nome: "mes", rotulo: "Mês de referência (AAAA-MM)", obrigatorio: true, placeholder: "2026-12", ajuda: "Registrar de novo o mesmo mês substitui os números." },
@@ -41,6 +48,14 @@ export default async function RedesSociais() {
   return (
     <>
       <CabecalhoPagina titulo="Redes sociais" descricao="Instagram, TikTok e LinkedIn @cmecjovemsp. Os números são registrados mensalmente por Marketing (não há integração automática com as plataformas)." />
+
+      <nav aria-label="Links oficiais" className="mb-4 flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-tinta-fraca">Links oficiais:</span>
+        {LINKS_OFICIAIS.map((l) => (
+          <a key={l.nome} href={l.url} target="_blank" rel="noreferrer"
+             className="rounded-full border border-linha bg-superficie px-3 py-1 text-rosa-700 hover:bg-rosa-50">{l.nome} ↗</a>
+        ))}
+      </nav>
 
       <div className="mb-6 grid gap-3 md:grid-cols-3">
         {PERFIS.map((p) => {
