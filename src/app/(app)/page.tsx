@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Activity, CalendarDays, CircleExclamationPoint, Clock, FolderKanban, ListChecks, UserPlus, Users, UsersRound } from "lucide-react";
+import { Activity, CalendarDays, Database, CircleExclamationPoint, Clock, FolderKanban, ListChecks, UserPlus, Users, UsersRound } from "lucide-react";
 import { exigirSessao } from "@/lib/auth";
 import { criarClienteServidor } from "@/lib/supabase/server";
 import { periodoValido, somarDias, hojeISO } from "@/lib/regras";
 import * as f from "@/lib/formato";
 import { PROJETO_STATUS, TAREFA_STATUS, rotulo } from "@/lib/rotulos";
-import { podeVerAssociadas } from "@/lib/permissoes";
+import { podeEditarInternas, podeVerAssociadas } from "@/lib/permissoes";
 import { Barra, CabecalhoPagina, Cartao, Metrica, Selo, Vazio } from "@/components/ui/basicos";
 import { GraficoBarras } from "@/components/graficos";
 import { param, type Params } from "@/components/ui/listas";
@@ -37,6 +37,14 @@ export default async function Painel({ searchParams }: { searchParams: Promise<P
     s.rpc("atividade_recente", { p_limite: 10 }),
   ]);
   const i = (ind.data ?? {}) as Record<string, number>;
+  // Banco de dados das meninas: visível só para quem tem acesso (presidência e Relações Internas).
+  const veBanco = podeEditarInternas(sessao);
+  const [banco, bancoAssociadas] = veBanco
+    ? await Promise.all([
+        s.from("prospeccao").select("id", { count: "exact", head: true }),
+        s.from("prospeccao").select("id", { count: "exact", head: true }).not("associada_id", "is", null),
+      ])
+    : [null, null];
   const serie = (series.data ?? []) as { mes: string; novas_associadas: number; participacoes: number; tarefas_concluidas: number }[];
   const vePessoas = podeVerAssociadas(sessao);
   const nomeCurto = sessao.nome.split(" ")[0];
@@ -67,7 +75,8 @@ export default async function Painel({ searchParams }: { searchParams: Promise<P
 
       {ind.error && <p className="mb-4 rounded-lg bg-vermelho-50 px-3 py-2 text-sm text-vermelho-700">Não foi possível calcular os indicadores agora.</p>}
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className={`grid grid-cols-2 gap-3 ${veBanco ? "lg:grid-cols-3" : "lg:grid-cols-4"}`}>
+        {veBanco && <Metrica rotulo="Meninas no banco de dados" valor={f.numero(banco?.count ?? 0)} detalhe={`${f.numero(bancoAssociadas?.count ?? 0)} já são associadas`} icone={Database} href="/banco-de-dados" />}
         <Metrica rotulo="Associadas ativas" valor={f.numero(i.associadas_ativas ?? 0)} detalhe={`de ${f.numero(i.associadas_cadastradas ?? 0)} cadastradas (não arquivadas)`} icone={Users} href={vePessoas ? "/associadas?status=ativa" : "/relatorios"} />
         <Metrica rotulo="Novas no período" valor={f.numero(i.novas_no_periodo ?? 0)} detalhe={`entrada entre ${f.data(inicio)} e ${f.data(fim)}`} icone={UserPlus} href={vePessoas ? `/associadas?entrada_de=${inicio}&entrada_ate=${fim}` : "/relatorios"} />
         <Metrica rotulo="Em integração" valor={f.numero(i.em_integracao ?? 0)} detalhe="status “Em processo de integração”" icone={UsersRound} href={vePessoas ? "/associadas?status=em_integracao" : "/relatorios"} />
